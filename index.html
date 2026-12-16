@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repaso examen VC</title>
-<meta name="claude:search" content="Guía interactiva para preparar el test de teoría de Visión por Computador: la teoría que cae en el examen ordenada por frecuencia, teoría exprés por tema, simulacros de 20 preguntas con penalización, práctica por tema con explicaciones, repaso de fallos y un corrector para exámenes anteriores. Incluye una chuleta de fórmulas de filtros, Fourier, SIFT, homografías y redes convolucionales. Es un banco de preguntas tipo test y apuntes de estudio, de aspecto editorial en rosa claro y verde azulado.">
+<meta name="claude:search" content="Guía interactiva para preparar el test de teoría de Visión por Computador: la teoría que cae en el examen ordenada por frecuencia, los tipos de pregunta que se repiten cada año, teoría exprés por tema, simulacros de 20 preguntas con penalización, práctica por tema con explicaciones, repaso de fallos y un corrector para exámenes anteriores. Incluye una chuleta de fórmulas de filtros, Fourier, SIFT, homografías y redes convolucionales. Es un banco de preguntas tipo test y apuntes de estudio, de aspecto editorial en rosa claro y verde azulado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <style>
@@ -113,6 +113,20 @@ details.rev summary{cursor:pointer;font-weight:600;list-style-position:outside}
 .cae .yr{font-size:13px;font-weight:600;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:0 8px}
 .cae p,.cae li{font-size:16.5px;margin:0 0 6px}
 .cae ul{padding-left:22px;margin:4px 0 6px}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:18px}
+.rp{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.rp h3{font-size:19px;font-weight:800;line-height:1.2;margin:0 0 10px}
+.rp p{font-size:16px;margin:0 0 6px}
+.rp-yrs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.rp-yrs button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:999px;border-color:var(--teal);color:var(--teal)}
+.rp-yrs button[aria-pressed=true]{background:var(--teal);color:#fff}
+.rp-det{background:var(--tealbg);border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:15.5px}
+.rp-sub{font-size:20px;font-weight:800;margin:30px 0 8px}
+.rp-two li{font-size:16px}
+.rt{border-collapse:collapse;font-size:15.5px;width:100%}
+.rt th,.rt td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:center}
+.rt th:first-child,.rt td:first-child{text-align:left}
+.box h3{font-size:18px;font-weight:800;margin:0 0 10px}
 .exrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .exrow .ch{display:flex;flex-wrap:wrap;gap:6px}
 .exrow .ch button{min-height:40px;min-width:44px;padding:4px 10px}
@@ -124,9 +138,9 @@ details.rev summary{cursor:pointer;font-weight:600;list-style-position:outside}
 <header class="band">
  <div class="wrap">
   <h1>Aprueba el test de Visión por Computador</h1>
-  <p class="lead">20 preguntas de 4 opciones: acierto <b>+1</b>, fallo <b>−0,333</b>, en blanco 0. Estudia primero la teoría que cae, luego haz simulacros y los exámenes reales, y repasa los fallos.</p>
+  <p class="lead">20 preguntas de 4 opciones: acierto <b>+1</b>, fallo <b>−0,333</b>, en blanco 0. Estudia primero la teoría que cae y las preguntas que se repiten cada año, luego haz simulacros y los exámenes reales, y repasa los fallos.</p>
   <nav class="scroll" aria-label="Secciones">
-   <a href="#cae-teoria">Teoría que cae</a><a href="#test">Test</a><a href="#teoria">Teoría exprés</a><a href="#examenes">Exámenes reales</a><a href="#cae">Lo que más cae</a><a href="#repaso">Repaso del profesor</a><a href="#contestar">Cuándo contestar</a><a href="#chuleta">Chuleta de fórmulas</a><a href="#trampas">Trampas</a><a href="#fuentes">Fuentes</a>
+   <a href="#cae-teoria">Teoría que cae</a><a href="#repite">Lo que se repite</a><a href="#test">Test</a><a href="#teoria">Teoría exprés</a><a href="#examenes">Exámenes reales</a><a href="#cae">Lo que más cae</a><a href="#repaso">Repaso del profesor</a><a href="#contestar">Cuándo contestar</a><a href="#chuleta">Chuleta de fórmulas</a><a href="#trampas">Trampas</a><a href="#fuentes">Fuentes</a>
   </nav>
  </div>
 </header>
@@ -212,6 +226,170 @@ details.rev summary{cursor:pointer;font-weight:600;list-style-position:outside}
 </article>
 
   </div>
+ </div>
+</section>
+
+<section class="band" id="repite">
+ <div class="wrap">
+  <h2>Preguntas que se repiten cada año</h2>
+  <p class="lead">De las 60 preguntas de los exámenes de 2023-24, 2024-25 y 2025-26, <b>43 son de 14 tipos que salen todos los años</b>: 14 o 15 de cada 20. El profesor cambia un dato, una palabra o el orden de las opciones. Pulsa una pregunta para ver qué se preguntó y cuál fue la respuesta.</p>
+
+  <div class="rp-grid">
+   <article class="rp"><h3>Canny (y Otsu)</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="18">23-24 · P18</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="16">24-25 · P16</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="19">25-26 · P19</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> 23-24 y 24-25 son casi iguales: verdadero o falso sobre la linealidad de Canny, Otsu y el umbral bajo. En 23-24 la respuesta fue «todas erróneas». En 25-26 pregunta qué hacen la supresión de no máximos, la histéresis y σ.</p>
+    <p><b>Saber:</b> Canny no es lineal. La supresión de no máximos adelgaza y la histéresis enlaza. Otsu maximiza la varianza inter. Bajar el umbral bajo da bordes más continuos.</p>
+    <p class="small"><a href="#cae-22">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Las gaussianas suman varianzas</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="17">23-24 · P17</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="1">24-25 · P1</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="4">25-26 · P4</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="20">25-26 · P20</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> cada año el cálculo es más largo. Primero σ√3. Después el σ incremental. Por último, σ con cambios de resolución (≈ 1,21) y el tamaño del kernel por la regla de 3σ (15×15).</p>
+    <p><b>Saber:</b> σ_eq = √(σ₁² + σ₂² + …). σ_incr = √(σ_fin² − σ_ini²). Ampliar ×2 multiplica σ por 2. Tamaño 2⌈3σ⌉ + 1.</p>
+    <p class="small"><a href="#cae-22">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Pirámide gaussiana y laplaciana</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="12">23-24 · P12</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="20">24-25 · P20</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="5">25-26 · P5</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> poco. Siempre se pregunta qué guarda cada pirámide y de qué depende la reconstrucción.</p>
+    <p><b>Saber:</b> con la gaussiana sola no se reconstruye. Con la laplaciana la reconstrucción es <b>exacta</b>, sea cual sea σ y aunque no se suavice.</p>
+    <p class="small"><a href="#cae-23">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Kernels separables</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="6">23-24 · P6</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="5">24-25 · P5</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="16">25-26 · P16</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> pseudocódigo de una convolución separable → rango de un kernel → cuáles de una lista son separables.</p>
+    <p><b>Saber:</b> separable = producto exterior = <b>rango 1</b>. Sobel, la binomial y la caja son separables; la laplaciana no.</p>
+    <p class="small"><a href="#cae-22">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Fourier</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="15">23-24 · P15</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="4">24-25 · P4</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="12">25-26 · P12</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> emparejar espectros con imágenes → propiedades del dominio de Fourier → efecto del suavizado gaussiano en el espectro.</p>
+    <p><b>Saber:</b> bajas frecuencias en el centro. Un punto del espectro es perpendicular a sus franjas. Convolucionar equivale a multiplicar espectros.</p>
+    <p class="small"><a href="#cae-23">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Propiedades de la convolución</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="3">23-24 · P3</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="13">24-25 · P13</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="14">25-26 · P14</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> asociativa → equivarianza → calcular a mano una convolución en modo valid con stride 2.</p>
+    <p><b>Saber:</b> la asociativa permite componer filtros. La convolución es equivariante solo a traslación. A mano, gira el kernel 180°.</p>
+    <p class="small"><a href="#cae-21">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Dimensiones de la Hough generalizada</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="4">23-24 · P4</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="19">24-25 · P19</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="1">25-26 · P1</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> la escala uniforme da 4 y la no uniforme da 5. La de 25-26 es <b>idéntica</b> a la de 24-25, pero con las opciones en otro orden.</p>
+    <p><b>Saber:</b> (x, y) = 2, la rotación suma 1, la escala uniforme 1 y la no uniforme 2. Busca el valor, no la letra.</p>
+    <p class="small"><a href="#cae-32">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Homografía y afín</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="7">23-24 · P7</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="6">24-25 · P6</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="2">25-26 · P2</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> propiedades → grados de libertad e invertibilidad → matriz afín y número de correspondencias.</p>
+    <p><b>Saber:</b> homografía: 8 grados de libertad, det ≠ 0 y <b>4 parejas</b>. Afín: última fila [0 0 1]. En una escena 3D, solo vale con rotación pura.</p>
+    <p class="small"><a href="#cae-34">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Harris y SIFT</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="16">23-24 · P16</button><button type="button" aria-pressed="false" data-e="ex2324" data-n="20">23-24 · P20</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="2">24-25 · P2</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="4">25-26 · P4</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> invariancias de SIFT y comparación con Harris → «todas falsas» → σ dentro de SIFT.</p>
+    <p><b>Saber:</b> Harris usa <b>primeras</b> derivadas y exige dos autovalores grandes. SIFT es invariante a escala y rotación, y solo robusto a perspectiva e iluminación.</p>
+    <p class="small"><a href="#cae-34">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Bag of Words y TF-IDF</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="11">23-24 · P11</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="18">24-25 · P18</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="17">25-26 · P17</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> limitación de BoW → fórmula de TF-IDF → cotas de TF-IDF y orden del pipeline.</p>
+    <p><b>Saber:</b> BoW pierde la información espacial. Pipeline: detectar → describir → vocabulario con k-means → histograma → clasificar.</p>
+    <p class="small"><a href="#cae-33">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Tamaño de salida de una convolución</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="14">23-24 · P14</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="9">24-25 · P9</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="3">25-26 · P3</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> los números. En 25-26 es la primera capa de AlexNet con entrada 224, que da 54×54 y no 55.</p>
+    <p><b>Saber:</b> ⌊(N + 2P − F)/S⌋ + 1. La profundidad es el número de filtros. Resuelve antes de mirar las opciones.</p>
+    <p class="small"><a href="#cae-4">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Contar parámetros con BatchNorm</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="9">23-24 · P9</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="12">24-25 · P12</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="9">25-26 · P9</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> la red. La <b>trampa es la misma los tres años</b>: una opción cuenta 4 valores por canal en BN.</p>
+    <p><b>Saber:</b> conv: k²·Cin·Cout + Cout. BN: <b>2 por canal</b> (γ y β). La media y la varianza móviles no se entrenan. Calcula bien el flatten.</p>
+    <p class="small"><a href="#cae-4">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Multiplicaciones con convoluciones 1×1</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="13">23-24 · P13</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="17">24-25 · P17</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="11">25-26 · P11</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> bottleneck de ResNet → módulo Inception → ahorro del cuello de botella (9,68 y no 11,68).</p>
+    <p><b>Saber:</b> el coste de cada capa es H_out·W_out·k²·Cin·Cout. No olvides ninguna 1×1. La suma del atajo y el pooling no multiplican.</p>
+    <p class="small"><a href="#cae-43">Teoría →</a></p></article>
+
+   <article class="rp"><h3>Curvas de aprendizaje</h3>
+    <div class="rp-yrs"><button type="button" aria-pressed="false" data-e="ex2324" data-n="19">23-24 · P19</button><button type="button" aria-pressed="false" data-e="ex2425" data-n="11">24-25 · P11</button><button type="button" aria-pressed="false" data-e="ex2526" data-n="6">25-26 · P6</button></div>
+    <div class="rp-det" hidden></div>
+    <p><b>Cambia:</b> validación por debajo del entrenamiento → reconocer cuál de dos entrenamientos lleva dropout → otra vez la validación por debajo, ahora por un aumento de datos agresivo.</p>
+    <p><b>Saber:</b> si la validación queda por debajo del entrenamiento, no es sobreajuste. Lo explican una validación más fácil, un aumento de datos agresivo o el dropout, que solo actúan al entrenar. Hay sobreajuste cuando la validación se estanca o sube mientras el entrenamiento sigue mejorando.</p>
+    <p class="small"><a href="#cae-4">Teoría →</a></p></article>
+  </div>
+
+  <h3 class="rp-sub">Han salido dos de los tres años</h3>
+  <ul class="tight rp-two">
+   <li><b>Plantillas: SSD con correlaciones, NCC, media cero</b> (23-24 P10, 25-26 P15).</li>
+   <li><b>Tasa de aprendizaje, momentum y tamaño de lote</b> (24-25 P7, 25-26 P7).</li>
+   <li><b>Identificar un kernel</b>: realce, gaussiana sin normalizar, bilineal (23-24 P1 y P5, 24-25 P14).</li>
+   <li><b>Adaptar una red preentrenada</b>: regresión y preprocesado del fine-tuning (23-24 P2, 25-26 P18).</li>
+   <li><b>Dropout</b> (24-25 P11, 25-26 P8). En 25-26, p era la probabilidad de <b>apagar</b>, así que el factor en inferencia es 1 − p.</li>
+  </ul>
+
+  <div class="cols" style="margin-top:26px">
+   <div class="box"><h3>De dónde salen</h3>
+    <ul class="tight">
+     <li><b>Diapositivas del bloque 2.</b> Sus preguntas de test son de exámenes anteriores. Varias son de 23-24: asociativa, kernel de realce, σ equivalente, Canny y Otsu, kernel bilineal y emparejar espectros.</li>
+     <li><b>Cuestionario 4.2 de deep learning.</b> Ha dado preguntas de los tres exámenes (tabla de abajo).</li>
+     <li><b>Repaso del profesor.</b> Sus 7 preguntas resueltas son todas de estos tipos que se repiten.</li>
+    </ul></div>
+   <div class="box"><h3>Cómo las cambia</h3>
+    <ol class="tight" style="padding-left:20px;margin:0">
+     <li><b>Una palabra que cambia la respuesta</b>: uniforme o no uniforme, p de mantener o de apagar, validación por encima o por debajo.</li>
+     <li><b>La misma pregunta con las opciones en otro orden.</b> No marques de memoria.</li>
+     <li><b>Las opciones globales aciertan a menudo.</b> «Todas falsas» o «ninguna» ha sido correcta 4 veces (23-24 P9 y P18, 24-25 P2, 25-26 P11) y «todas ciertas», 2 (25-26 P15 y P17). Si tu cálculo no está entre las opciones, fíate de él.</li>
+     <li><b>Las opciones falsas son errores típicos</b>: 4 valores en BN, √(3σ), olvidar la raíz, olvidar una 1×1.</li>
+     <li><b>Cada año hay más cálculo</b>: unas 5 preguntas en 23-24 y unas 7 en 25-26.</li>
+    </ol></div>
+  </div>
+
+  <div class="cols" style="margin-top:20px">
+   <div class="box"><h3>Del cuestionario 4.2 al examen</h3>
+    <div style="overflow-x:auto"><table class="rt">
+     <thead><tr><th>Cuestionario 4.2</th><th>Examen</th></tr></thead>
+     <tbody>
+      <tr><td>Adaptar una red a regresión</td><td>23-24 P2</td></tr>
+      <tr><td>Curvas de aprendizaje</td><td>23-24 P19</td></tr>
+      <tr><td>Tamaño de lote</td><td>24-25 P7</td></tr>
+      <tr><td>Kernels pequeños y campo receptivo</td><td>24-25 P10</td></tr>
+      <tr><td>Multiplicaciones con 1×1</td><td>24-25 P17, 25-26 P11</td></tr>
+      <tr><td>Dropout en inferencia</td><td>25-26 P8</td></tr>
+      <tr><td>Doble descenso</td><td>25-26 P10</td></tr>
+     </tbody></table></div></div>
+   <div class="box"><h3>Preguntas por tema</h3>
+    <div style="overflow-x:auto"><table class="rt">
+     <thead><tr><th>Examen</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th></tr></thead>
+     <tbody>
+      <tr><td>2023-24</td><td>0</td><td>8</td><td>7</td><td>4</td><td>1</td></tr>
+      <tr><td>2024-25</td><td>0</td><td>8</td><td>6</td><td>6</td><td>0</td></tr>
+      <tr><td>2025-26</td><td>0</td><td>6</td><td>8</td><td>6</td><td>0</td></tr>
+     </tbody></table></div>
+    <p class="small" style="margin-top:8px">El tema 1 no ha caído nunca y el tema 5 solo una vez (U-Net). Por letras no hay patrón útil.</p></div>
+  </div>
+
+  <div class="box" style="margin-top:20px;max-width:860px"><h3>Para esta noche</h3>
+   <ol class="tight" style="padding-left:20px;margin:0">
+    <li>Repasa estas 14 tarjetas pulsando cada año y fíjate en la palabra que cambia.</li>
+    <li>Haz los tres exámenes en el <a href="#examenes">corrector</a>.</li>
+    <li>Practica con el <a href="#test">test</a> en modo práctica y con el filtro «frecuente».</li>
+   </ol></div>
  </div>
 </section>
 
@@ -1632,6 +1810,21 @@ if ($("cae-nav")) {
   $("cae-nav").innerHTML = caes.map(a => "<button type='button' data-c='" + esc(a.id) + "'>" + esc(((a.querySelector("h3") || {}).firstChild || {}).textContent || a.id) + "</button>").join("");
   $("cae-nav").onclick = e => { const b = e.target.closest("button[data-c]"); if (b) document.getElementById(b.dataset.c).scrollIntoView({block: "start"}); };
 }
+
+// ---- preguntas que se repiten: ver cada año
+const EXI = Object.fromEntries(EXAMS.map(e => [e.id, e]));
+document.querySelectorAll(".rp-yrs").forEach(g => g.addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-e]"); if (!b) return;
+  const det = b.closest(".rp").querySelector(".rp-det");
+  const on = b.getAttribute("aria-pressed") === "true";
+  g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+  if (on) { det.hidden = true; return; }
+  const e = EXI[b.dataset.e], q = e && e.preguntas.find(p => p.n === +b.dataset.n);
+  if (!q) return;
+  b.setAttribute("aria-pressed", "true");
+  det.innerHTML = "<b>" + esc(e.titulo) + " · pregunta " + q.n + " · respuesta " + "ABCD"[q.correcta] + "</b><br><i>" + esc(q.concepto) + "</i><br>" + esc(q.explicacion);
+  det.hidden = false;
+}));
 
 // ---- teoría exprés
 const arts = [...document.querySelectorAll("#teo-box article")];
